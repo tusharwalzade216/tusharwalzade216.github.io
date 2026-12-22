@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #2f3437;
+  }
+
+  p,
+  li,
+  a,
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}

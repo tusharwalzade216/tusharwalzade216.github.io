@@ -12,16 +12,11 @@ export interface Profile {
   name: string;
   title: string;
   location: string;
-  email: string;
   phone: string;
-  socials: SocialLink[];
+  email: string;
   summary: string;
+  socials: SocialLink[];
   highlights: Highlight[];
-}
-
-export interface SkillGroup {
-  category: string;
-  items: string[];
 }
 
 export interface ExperienceItem {
@@ -29,35 +24,34 @@ export interface ExperienceItem {
   company: string;
   period: string;
   bullets: string[];
-  tags: string[];
 }
 
+export type ProjectCategory =
+  | "React/Next.js"
+  | "Enterprise"
+  | "Automation"
+  | "Mobile";
+
 export interface ProjectItem {
-  title: string;
+  name: string;
   year: string;
-  category: "Enterprise" | "Data Visualization" | "Multi-Tenant";
+  category: ProjectCategory;
+  summary: string;
   stack: string[];
-  description: string;
 }
 
 export interface EducationItem {
-  degree: string;
   institution: string;
+  degree: string;
   period: string;
   details: string;
 }
 
-export interface AwardItem {
-  title: string;
-  organization: string;
-  date: string;
-}
-
 export interface PortfolioData {
   profile: Profile;
-  skills: SkillGroup[];
   experience: ExperienceItem[];
+  skills: Record<string, string[]>;
   projects: ProjectItem[];
   education: EducationItem[];
-  awards: AwardItem[];
+  awards: string[];
 }
